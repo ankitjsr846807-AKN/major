@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary - Word Lookup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Dictionary</h1>
+            <p class="subtitle">Search for word definitions</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter a word..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="results" class="results hidden">
+            <div class="word-header">
+                <div>
+                    <h2 id="wordTitle"></h2>
+                    <p id="wordPhonetic" class="phonetic"></p>
+                </div>
+                <button id="audioBtn" class="audio-btn hidden">
+                    🔊
+                </button>
+            </div>
+
+            <div id="meanings" class="meanings"></div>
+
+            <div id="sourceSection" class="source-section hidden">
+                <h3>Source</h3>
+                <a id="sourceLink" target="_blank"></a>
+            </div>
+        </div>
+
+        <div id="suggestions" class="suggestions hidden">
+            <p>Did you mean:</p>
+            <div id="suggestionsList" class="suggestions-list"></div>
+        </div>
+
+        <div id="welcome" class="welcome">
+            <p>🔍 Start by searching for a word above</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

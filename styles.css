@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 1.1em;
+}
+
+/* Search Section */
+.search-section {
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#searchBtn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#searchBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+#searchBtn:active {
+    transform: translateY(0);
+}
+
+/* Loading */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* Error */
+.error {
+    background: #fee;
+    border-left: 4px solid #e74c3c;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: #c0392b;
+    margin-bottom: 20px;
+}
+
+/* Results */
+.results {
+    flex: 1;
+}
+
+.word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+#wordTitle {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.phonetic {
+    color: #667eea;
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+.audio-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-btn:hover {
+    background: #764ba2;
+    transform: scale(1.1);
+}
+
+/* Meanings */
+.meanings {
+    margin-bottom: 30px;
+}
+
+.meaning {
+    margin-bottom: 25px;
+}
+
+.part-of-speech {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.part-of-speech h3 {
+    font-size: 1.3em;
+    color: #333;
+    font-style: italic;
+}
+
+.part-of-speech::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.definitions {
+    margin-left: 20px;
+}
+
+.definition-item {
+    margin-bottom: 15px;
+}
+
+.definition-item p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.definition-item .example {
+    color: #667eea;
+    font-style: italic;
+    margin-left: 20px;
+    padding-left: 10px;
+    border-left: 3px solid #667eea;
+}
+
+.synonyms,
+.antonyms {
+    margin-top: 10px;
+}
+
+.synonyms strong,
+.antonyms strong {
+    color: #333;
+}
+
+.synonym-list,
+.antonym-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.synonym-tag,
+.antonym-tag {
+    background: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    color: #667eea;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.synonym-tag:hover,
+.antonym-tag:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Source */
+.source-section {
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+    margin-top: 30px;
+}
+
+.source-section h3 {
+    font-size: 0.9em;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+#sourceLink {
+    color: #667eea;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+#sourceLink:hover {
+    text-decoration: underline;
+}
+
+/* Suggestions */
+.suggestions {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+.suggestions p {
+    margin-bottom: 15px;
+    color: #666;
+    font-weight: 600;
+}
+
+.suggestions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.suggestion-word {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #667eea;
+    font-weight: 500;
+}
+
+.suggestion-word:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Welcome */
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    color: #999;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    #searchBtn {
+        width: 100%;
+    }
+
+    .word-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .audio-btn {
+        align-self: flex-start;
+    }
+
+    #wordTitle {
+        font-size: 1.8em;
+    }
+}
